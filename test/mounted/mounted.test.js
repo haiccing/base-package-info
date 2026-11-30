@@ -26,6 +26,8 @@ function execution (files = {}, dir = null) {
   const exec = {
     runtime: { dir },
     read: async p => { if (!(abs(p) in files)) throw new Error(`nothing at ${p}`); return files[abs(p)] },
+    // a topic's records, as an execution selects them
+    select: async u => Object.keys(files).filter(p => p.startsWith(abs(u).slice(0, -1)) && !p.slice(abs(u).length - 1).includes('/')).map(p => [p, {}]),
     find: async function (p) { try { return await this.read(p) } catch { return null } },
     log: function (level, event, line) { if (typeof line !== 'string') throw new Error('not a log entry: a line'); (this.entries ??= []).push({ level, event, line }) },
     step: async function (event, line, fn, level = 'verbose') { const r = await fn(); (this.entries ??= []).push({ level, event, line: typeof line === 'function' ? line(r) : line }); return r },
@@ -85,7 +87,7 @@ test('extract, then get, then clear: the layer from the packages, read by keywor
       '/README.md': page('base-component-two', 'The two component.') + '\n## Included packages\n\n- [base-package-one](../base-package-one/)\n',
       '/mrepo/packages/.layer.json': { packages: ['haiccing/base-package-one', 'haiccing/base-component-two'] }
     })
-    const { exec, files, writes } = execution({ '/packages/manifest.json': B({ packages: { 'haiccing/base-package-one': {}, 'haiccing/base-component-two': {} } }) }, dir)
+    const { exec, files, writes } = execution({ '/packages/manifest/1762732800000.json': B({ topic: '/packages/manifest', key: null, offset: 1762732800000, headers: { valueType: 'haiccing/base-package-boot/package-manifest' }, value: { packages: ['haiccing/base-package-one', 'haiccing/base-component-two'].map(name => ({ name, sha256: 'x', id: null, entries: [], addons: [] })), sources: [], store: null } }) }, dir)
     await t.exception(act('get', exec, {}), /no info extracted in this mrepo yet \(info\/extract\)/, 'get before any extraction: said')
     const r = await act('extract', exec, { uri: ['.'] })
     t.ok(/^Extracted the info of 2 packages: \d+ keywords, \d+ pages\.\nThe info layer changed: \d+ put, 0 removed\.\nNo problems in its pages\.$/.test(r), `extract: written, no problem, said: ${r.split('\n')[0]}`)
