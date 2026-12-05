@@ -35,7 +35,7 @@ path in a package's context, its name in front
 it with its one-liner, written as it is asked; a short keyword, the
 mrepo's own package's, else a choice of the packages that have it, kept
 apart. `extract`: the info layer written again from the linked packages
-(where its list documents the store, every package in it too), split on
+(where its list documents the sources, every package they offer too), split on
 package, with its problems; run by a hook as the mrepo is made ready,
 again adding what is new. `clear`: what an extraction wrote removed;
 again, a warning.
