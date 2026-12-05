@@ -12,7 +12,7 @@ export const protocols = {
     default: 'get',
     actions: {
       get: { uris: ['**'], description: 'A page and the keywords below it, by its keywords from the top, written where the URI is, in a package\'s context: a path that starts with its name (info/get haiccing/base-package-boot/deploy); a short keyword, the mrepo\'s own package\'s, else a choice of the packages that have it; none: the top page.' },
-      extract: { uris: ['.'], description: 'The info layer extracted from the linked packages (and, where its list documents the store, every package in it), split on package: each page once, each package\'s index, the problems. Again: what is new added.' },
+      extract: { uris: ['.'], description: 'The info layer extracted from the linked packages (and, where its list documents the sources, every package they offer), split on package: each page once, each package\'s index, the problems. Again: what is new added.' },
       clear: { uris: ['.'], description: 'The info layer\'s build removed: what an extraction wrote. Again: nothing to remove, a warning.' }
     }
   }

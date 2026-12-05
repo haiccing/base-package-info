@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-info",
-  "content": "86da26ff050b19b14561a8672182fe07231bb9660670a499d990fee333b0cba6",
+  "content": "1c306677ce497ec67bd6182c0355a7f10f3154ae66be493b0744cd4f7d107755",
   "bare": "v1.36.0",
-  "date": "2026-12-01T04:15:27.180Z",
+  "date": "2026-12-05T07:35:54.648Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -88,25 +88,12 @@
       "unit": "/test/modules/pear-full-square/mrepo-base-request",
       "ok": true,
       "tests": {
-        "passed": 39,
-        "total": 39
+        "passed": 48,
+        "total": 48
       },
       "asserts": {
-        "passed": 341,
-        "total": 341
-      },
-      "failures": []
-    },
-    {
-      "unit": "/test/modules/pear-full-square/mrepo-base-xpath",
-      "ok": true,
-      "tests": {
-        "passed": 11,
-        "total": 11
-      },
-      "asserts": {
-        "passed": 111,
-        "total": 111
+        "passed": 422,
+        "total": 422
       },
       "failures": []
     },
@@ -114,12 +101,12 @@
       "unit": "/test/modules/pear-full-square/mycelium-avro",
       "ok": true,
       "tests": {
-        "passed": 11,
-        "total": 11
+        "passed": 12,
+        "total": 12
       },
       "asserts": {
-        "passed": 86,
-        "total": 86
+        "passed": 91,
+        "total": 91
       },
       "failures": []
     },
@@ -153,12 +140,12 @@
       "unit": "/test/modules/pear-full-square/mycelium-topic-folder",
       "ok": true,
       "tests": {
-        "passed": 9,
-        "total": 9
+        "passed": 10,
+        "total": 10
       },
       "asserts": {
-        "passed": 50,
-        "total": 50
+        "passed": 54,
+        "total": 54
       },
       "failures": []
     },
@@ -170,8 +157,8 @@
         "total": 22
       },
       "asserts": {
-        "passed": 217,
-        "total": 217
+        "passed": 215,
+        "total": 215
       },
       "failures": []
     },
@@ -215,28 +202,15 @@
       "failures": []
     },
     {
-      "unit": "/test/modules/pear-full-square/mycelium-xpath-physical",
-      "ok": true,
-      "tests": {
-        "passed": 12,
-        "total": 12
-      },
-      "asserts": {
-        "passed": 91,
-        "total": 91
-      },
-      "failures": []
-    },
-    {
       "unit": "/test/modules/pear-full-square/pkgm-base-check",
       "ok": true,
       "tests": {
-        "passed": 28,
-        "total": 28
+        "passed": 29,
+        "total": 29
       },
       "asserts": {
-        "passed": 108,
-        "total": 108
+        "passed": 110,
+        "total": 110
       },
       "failures": []
     }
